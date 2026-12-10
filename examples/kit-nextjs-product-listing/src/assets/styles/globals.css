@@ -65,8 +65,8 @@
   --figma-automations-navigation: Style 1;
   --figma-automations-multipromo: Multi 1;
   --font-family-heading: 'heading', 'heading Fallback';
-  --font-family-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback';
-  --font-family-accent: 'IBM Plex Mono', 'IBM Plex Mono Fallback';
+  --font-family-body: 'Helvetica Neue', Arial, sans-serif;
+  --font-family-accent: ui-monospace, Menlo, monospace;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-base: 16px;

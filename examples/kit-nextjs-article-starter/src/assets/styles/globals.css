@@ -58,8 +58,8 @@
   --figma-automations-hero: Hero 1;
   --figma-automations-navigation: Style 1;
   --figma-automations-multipromo: Multi 1;
-  --font-family-heading: Figtree;
-  --font-family-body: Figtree;
+  --font-family-heading: system-ui, sans-serif;
+  --font-family-body: system-ui, sans-serif;
   --font-family-accent: Helvetica;
   --font-size-xs: 12px;
   --font-size-sm: 14px;

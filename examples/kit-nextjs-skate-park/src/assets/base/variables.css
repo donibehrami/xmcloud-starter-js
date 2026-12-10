@@ -1,5 +1,5 @@
 @theme {
-  --font-roboto: 'Roboto', 'sans-serif';
+  --font-roboto: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   /* // abstract/vars /_colors: */
 
   --color-main-color: #27272a;

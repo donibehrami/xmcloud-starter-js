@@ -22,7 +22,6 @@ export const Default: React.FC<SiteMetadataProps> = (props) => {
        * This component now only renders supplementary <head> elements that
        * are NOT handled by generateMetadata().
        */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
     </>
   );
 };

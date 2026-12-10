@@ -13,9 +13,14 @@
 @source inline("col-{1..12}");
 @source inline("offset-{1..12}");
 
+:root {
+  --font-body: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
+  --font-accent: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+}
+
 @layer base {
   html {
-    font-family: 'Open Sans', 'Segoe UI', SegueUI, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
     font-weight: 400;

@@ -11,7 +11,6 @@ import {
 import Scripts from 'src/Scripts';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Providers from 'src/Providers';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import { DesignLibraryApp } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
@@ -28,22 +27,6 @@ const heading = localFont({
     },
   ],
   variable: '--font-heading',
-  display: 'swap',
-  preload: true,
-});
-
-const body = IBM_Plex_Sans({
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  preload: true,
-});
-
-const accent = IBM_Plex_Mono({
-  weight: ['400', '500', '600'],
-  variable: '--font-accent',
-  subsets: ['latin', 'latin-ext'],
   display: 'swap',
   preload: true,
 });
@@ -89,7 +72,7 @@ const Layout = ({ page, baseUrl: baseUrlProp }: LayoutProps): JSX.Element => {
   const isPartialDesignEditing = route?.templateName === 'Partial Design';
   const mainClassPartialDesignEditing = isPartialDesignEditing ? 'partial-editing-mode' : '';
   const mainClassPageEditing = isEditing ? 'editing-mode' : 'prod-mode';
-  const classNamesMain = `${mainClassPageEditing} ${mainClassPartialDesignEditing} ${accent.variable} ${body.variable} ${heading.variable} main-layout`;
+  const classNamesMain = `${mainClassPageEditing} ${mainClassPartialDesignEditing} ${heading.variable} main-layout`;
 
   // Generate JSON-LD structured data for Organization and WebSite (use request-derived baseUrl when provided)
   const baseUrl = baseUrlProp ?? process.env.NEXT_PUBLIC_SITE_URL ?? '';

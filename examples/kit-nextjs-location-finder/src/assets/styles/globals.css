@@ -58,9 +58,9 @@
   --figma-automations-hero: Hero 3;
   --figma-automations-navigation: Style 3;
   --figma-automations-multipromo: Multi 3;
-  --font-family-heading: Sora;
-  --font-family-body: Roboto;
-  --font-family-accent: IBM Plex Mono;
+  --font-family-heading: 'Avenir Next', sans-serif;
+  --font-family-body: system-ui, sans-serif;
+  --font-family-accent: ui-monospace, monospace;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-base: 16px;

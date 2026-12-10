@@ -13,6 +13,11 @@
 @source inline("col-{1..12}");
 @source inline("offset-{1..12}");
 
+:root {
+  --font-heading: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
 @layer base {
   * {
     @apply border-border font-body;

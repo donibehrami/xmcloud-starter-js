@@ -33,7 +33,7 @@ describe('SiteMetadata Component', () => {
     document.head.querySelectorAll('link[rel="preconnect"]').forEach((el) => el.remove());
   });
 
-  it('renders preconnect link when fields are provided', () => {
+  it('does not render Google Fonts links when fields are provided', () => {
     const props = {
       fields: {
         title: { value: 'Page Title' },
@@ -48,15 +48,11 @@ describe('SiteMetadata Component', () => {
 
     const { container } = render(<SiteMetadata {...props} />);
 
-    // Component only renders preconnect link; title/meta are handled by generateMetadata() in page.tsx.
-    const preconnectLink =
-      container.querySelector('link[rel="preconnect"]') ||
-      document.head.querySelector('link[rel="preconnect"]');
-    expect(preconnectLink).toBeInTheDocument();
-    expect(preconnectLink).toHaveAttribute('href', 'https://fonts.googleapis.com');
+    // Component renders no <head> elements; title/meta are handled by generateMetadata() in page.tsx.
+    expect(container.querySelector('link[href*="fonts.googleapis.com"]')).toBeNull();
   });
 
-  it('renders preconnect link with minimal fields', () => {
+  it('does not render Google Fonts links with minimal fields', () => {
     const props = {
       fields: {
         title: { value: 'Fallback Title' },
@@ -67,11 +63,7 @@ describe('SiteMetadata Component', () => {
     };
 
     const { container } = render(<SiteMetadata {...props} />);
-    const preconnectLink =
-      container.querySelector('link[rel="preconnect"]') ||
-      document.head.querySelector('link[rel="preconnect"]');
-    expect(preconnectLink).toBeInTheDocument();
-    expect(preconnectLink).toHaveAttribute('href', 'https://fonts.googleapis.com');
+    expect(container.querySelector('link[href*="fonts.googleapis.com"]')).toBeNull();
   });
 
   it('renders NoDataFallback when fields are missing', () => {
@@ -86,7 +78,7 @@ describe('SiteMetadata Component', () => {
     expect(screen.getByText(/Site Metadata/i)).toBeInTheDocument();
   });
 
-  it('renders preconnect link when only metadata fields are provided', () => {
+  it('does not render Google Fonts links when only metadata fields are provided', () => {
     const props = {
       fields: {
         metadataTitle: { value: 'SEO Title' },
@@ -99,14 +91,10 @@ describe('SiteMetadata Component', () => {
     };
 
     const { container } = render(<SiteMetadata {...props} />);
-    const preconnectLink =
-      container.querySelector('link[rel="preconnect"]') ||
-      document.head.querySelector('link[rel="preconnect"]');
-    expect(preconnectLink).toBeInTheDocument();
-    expect(preconnectLink).toHaveAttribute('href', 'https://fonts.googleapis.com');
+    expect(container.querySelector('link[href*="fonts.googleapis.com"]')).toBeNull();
   });
 
-  it('renders preconnect link when optional metadata fields are empty', () => {
+  it('does not render Google Fonts links when optional metadata fields are empty', () => {
     const props = {
       fields: {
         title: { value: 'Title Only' },
@@ -119,10 +107,7 @@ describe('SiteMetadata Component', () => {
     };
 
     const { container } = render(<SiteMetadata {...props} />);
-    const preconnectLink =
-      container.querySelector('link[rel="preconnect"]') ||
-      document.head.querySelector('link[rel="preconnect"]');
-    expect(preconnectLink).toBeInTheDocument();
+    expect(container.querySelector('link[href*="fonts.googleapis.com"]')).toBeNull();
   });
 
   it('handles empty field values without throwing', () => {
