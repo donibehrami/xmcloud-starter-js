@@ -1,4 +1,6 @@
 import "./globals.css";
+import { getThemingHtmlAttributes } from "@sitecore-content-sdk/nextjs";
+import scConfig from "sitecore.config";
 
 export default function RootLayout({
   children,
@@ -6,7 +8,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" {...getThemingHtmlAttributes(scConfig.theming.mode)}>
       <head>
         <link
           rel="preconnect"
