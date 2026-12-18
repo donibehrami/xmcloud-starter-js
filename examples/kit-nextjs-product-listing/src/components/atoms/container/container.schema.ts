@@ -44,7 +44,6 @@ export const containerBreakpointSchema = z.object({
     .optional(),
   columns: z
     .union([z.number().int().min(1).max(12), z.array(z.string()).min(1).max(12)])
-    .default(5)
     .describe(
       'Number of items per row, each getting an equal share, OR an array of explicit widths (e.g. ["25%", "40%", "35%"]) for differently-sized columns. Only applies when direction is "row" (the default); ignored when direction is "column".'
     )
@@ -118,7 +117,7 @@ export const containerCatalogDefinition = {
   }),
   description:
     'Category: Layout. Standard component layout container: a flex wrapper configured via the first entry in `breakpoints`. Supports column counts in row direction, natural stacking in column direction, and CSS gap values. Can nest other Container instances as rows/columns for complex layouts.',
-  example: { breakpoints: [{ gap: '1rem' }] },
+  example: { breakpoints: [{ columns: 2, gap: '1rem' }] },
   slots: ['default'],
   allowedParents: undefined,
   allowedChildren: undefined,
