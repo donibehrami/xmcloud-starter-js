@@ -117,7 +117,7 @@ export const containerCatalogDefinition = {
   }),
   description:
     'Category: Layout. Standard component layout container: a flex wrapper configured via the first entry in `breakpoints`. Supports column counts in row direction, natural stacking in column direction, and CSS gap values. Can nest other Container instances as rows/columns for complex layouts.',
-  example: { breakpoints: [{ columns: 4, gap: '1rem' }] },
+  example: { breakpoints: [{ gap: '1rem' }] },
   slots: ['default'],
   allowedParents: undefined,
   allowedChildren: undefined,
